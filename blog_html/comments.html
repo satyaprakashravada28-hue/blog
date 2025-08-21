@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comments</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">ExpressIt</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><button id="darkToggle">🌓</button></li>
+    </ul>
+  </nav>
+
+  <main class="content comments-page">
+    <h2>Comments Section</h2>
+    
+    <div id="blogTitle"></div>
+
+    <!-- Comment Form -->
+    <form id="commentForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <textarea id="comment" placeholder="Write your comment..." required></textarea>
+      <button type="submit">Add Comment</button>
+    </form>
+
+    <!-- Display Comments -->
+    <div id="commentsList">
+      <h3>All Comments:</h3>
+      <ul id="commentsUl"></ul>
+    </div>
+  </main>
+
+  <script>
+    // Get blog ID from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const blogId = params.get('blog') || 1;
+
+    // Example: set blog title dynamically
+    const blogTitles = {
+      1: "How to Start Blogging",
+      2: "10 Best Travel Tips",
+      3: "Understanding JavaScript",
+      4: "Healthy Eating on a Budget",
+      5: "Top Books in 2025",
+      6: "Learning AI with Python"
+    };
+    document.getElementById('blogTitle').innerHTML = `<h3>${blogTitles[blogId]}</h3>`;
+
+    const form = document.getElementById('commentForm');
+    const commentsUl = document.getElementById('commentsUl');
+
+    // Load comments from localStorage
+    const loadComments = () => {
+      const savedComments = JSON.parse(localStorage.getItem(`comments-${blogId}`)) || [];
+      commentsUl.innerHTML = savedComments.map(c => `<li><strong>${c.name}:</strong> ${c.comment}</li>`).join('');
+    };
+    loadComments();
+
+    // Handle comment submission
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const comment = document.getElementById('comment').value;
+      const savedComments = JSON.parse(localStorage.getItem(`comments-${blogId}`)) || [];
+      savedComments.push({ name, comment });
+      localStorage.setItem(`comments-${blogId}`, JSON.stringify(savedComments));
+      form.reset();
+      loadComments();
+    });
+  </script>
+
+</body>
+</html>

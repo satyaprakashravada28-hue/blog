@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog - Home</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+    <!-- Place this just above </body> -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Full Blog Title</h2>
+    <p>This is the full blog content...</p>
+  </div>
+</div>
+
+  <nav class="navbar">
+    <div class="logo">ExpressIt</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><button id="darkToggle">🌓</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Welcome to ExpressIt – Your Personal Blog Space</h1>
+    <a href="write.html" class="btn">Start Writing</a>
+  </header>
+
+  <main class="content">
+  <div class="posts">
+    <!-- Blog cards -->
+    <div class="post-card">
+      <img src="blog-1.jpg" alt="Blog Image">
+      <h3 class="post-title">How to Start Blogging</h3>
+      <p>This is a short description of the first blog post.</p>
+      <a href="#" class="btn-small">Read More</a>
+      <button class="like-btn">❤️ Like</button>
+      <!-- Comment link -->
+      <a href="comments.html?blog=1" class="comment-link">💬 Comment</a>
+    </div>
+
+    <div class="post-card">
+      <img src="blog-2.jpg" alt="Blog Image">
+      <h3 class="post-title">10 Best Travel Tips</h3>
+      <p>This is a short description of the second blog post.</p>
+      <a href="#" class="btn-small">Read More</a>
+      <button class="like-btn">❤️ Like</button>
+      <a href="comments.html?blog=2" class="comment-link">💬 Comment</a>
+    </div>
+
+    <div class="post-card">
+      <img src="blog-3.jpg" alt="Blog Image">
+      <h3 class="post-title">Understanding JavaScript</h3>
+      <p>This is a short description of the third blog post.</p>
+      <a href="#" class="btn-small">Read More</a>
+      <button class="like-btn">❤️ Like</button>
+      <a href="comments.html?blog=3" class="comment-link">💬 Comment</a>
+    </div>
+
+    <div class="post-card">
+      <img src="blog-4.jpg" alt="Blog Image">
+      <h3 class="post-title">Healthy Eating on a Budget</h3>
+      <p>This is a short description of the fourth blog post.</p>
+      <a href="#" class="btn-small">Read More</a>
+      <button class="like-btn">❤️ Like</button>
+      <a href="comments.html?blog=4" class="comment-link">💬 Comment</a>
+    </div>
+
+    <div class="post-card">
+      <img src="blog-5.jpg" alt="Blog Image">
+      <h3 class="post-title">Top Books in 2025</h3>
+      <p>This is a short description of the fifth blog post.</p>
+      <a href="#" class="btn-small">Read More</a>
+      <button class="like-btn">❤️ Like</button>
+      <a href="comments.html?blog=5" class="comment-link">💬 Comment</a>
+    </div>
+
+    <div class="post-card">
+      <img src="blog-6.jpg" alt="Blog Image">
+      <h3 class="post-title">Learning AI with Python</h3>
+      <p>This is a short description of the sixth blog post.</p>
+      <a href="#" class="btn-small">Read More</a>
+      <button class="like-btn">❤️ Like</button>
+      <a href="comments.html?blog=6" class="comment-link">💬 Comment</a>
+    </div>
+  </div>
+
+    
+
+    <aside class="sidebar">
+      <input type="text" id="searchInput" placeholder="Search...">
+      <ul class="categories">
+        <li>Technology</li>
+        <li>Travel</li>
+        <li>Food</li>
+        <li>Life</li>
+        <li>Education</li>
+      </ul>
+    </aside>
+  </main>
+
+</body>
+</html>
